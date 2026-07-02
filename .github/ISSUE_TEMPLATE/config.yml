@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://www.klangorpa.com/docs
+    about: Read the docs before opening an issue — your question may already be answered.
+  - name: Download latest version
+    url: https://www.klangorpa.com/download
+    about: Make sure you are on the latest release before reporting a bug.

@@ -1,0 +1,88 @@
+name: Bug Report
+description: Something isn't working as expected.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. The more detail you provide, the faster we can fix it.
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: KlangoRPA Version
+      description: Found in the Web Console footer or the download page.
+      options:
+        - v1.0.0
+        - Other (specify in description)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu 22.04
+        - Ubuntu 20.04
+        - Debian 12
+        - Debian 11
+        - Other Linux (specify in description)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: component
+    attributes:
+      label: Component
+      description: Which part of KlangoRPA is affected? (check all that apply)
+      options:
+        - label: Installer (install.ps1 / install.sh)
+        - label: Management / Backend (API, Web Console at :8766)
+        - label: Runner (job executor)
+        - label: Studio (bot recorder / publisher)
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: "Example: When I click Run on a bot, the job stays in Pending forever."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Step-by-step instructions to trigger the bug.
+      placeholder: |
+        1. Open Web Console at localhost:8766
+        2. Go to Bots
+        3. Click Run on any bot
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: "The job should start and complete within a few seconds."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error messages
+      description: Paste any relevant logs here. On Windows check Event Viewer; on Linux run `journalctl -u klango-management -n 100`.
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, workarounds you tried, or other context.

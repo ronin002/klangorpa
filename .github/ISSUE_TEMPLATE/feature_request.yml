@@ -1,0 +1,56 @@
+name: Feature Request
+description: Suggest an improvement or a new capability.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea? We'd love to hear it. Please search existing issues first to avoid duplicates.
+
+  - type: checkboxes
+    id: component
+    attributes:
+      label: Component
+      description: Which part of KlangoRPA would this improve? (check all that apply)
+      options:
+        - label: Management / Web Console
+        - label: Runner
+        - label: Studio (bot recorder / publisher)
+        - label: Installer
+        - label: New component / other
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation where you feel something is missing or painful.
+      placeholder: "Example: When I have 20 bots it's hard to find the one I want because there's no search."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work?
+      placeholder: "A search/filter bar at the top of the Bots page."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Any workarounds you're using today, or other approaches that could work.
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How much does this affect your workflow?
+      options:
+        - Blocker — I can't use KlangoRPA effectively without this
+        - High — I work around it but it costs me time every day
+        - Medium — Nice to have, not urgent
+        - Low — Minor polish
+    validations:
+      required: true
